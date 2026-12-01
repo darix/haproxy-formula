@@ -275,6 +275,12 @@ defaults {{ named_defaults_name }}{%- if 'inherit_defaults' in named_defaults %}
     timeout connect 10s
     timeout server  1m
 {%- endif %}
+{%- if 'acls' in named_defaults %}
+{{- render_list_of_dictionaries('acl', named_defaults.acls) }}
+{%- endif %}
+{%- if 'httpafterresponses' in named_defaults %}
+{{- render_list_of_dictionaries('http-after-response', named_defaults.httpafterresponses) }}
+{%- endif %}
 {%- if 'stats' in named_defaults -%}
     {{ render_list_of_dictionaries('stats', named_defaults['stats']) }}
 {%- endif %}
